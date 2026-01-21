@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marriage Year Predictor | Just for Fun 😄</title>
+    <!-- Adsterra Script 1 -->
+    <script src="https://pl28514364.effectivegatecpm.com/33/4b/e9/334be94203579f9eb2b095e462bde4e3.js"></script>
+    <style>
+        /* CSS Variables for Modern UI */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #ff6b6b, #f06595);
+            --secondary-gradient: linear-gradient(135deg, #845ef7, #5c7cfa);
+            --bg-gradient: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            --text-color: #212529;
+            --white: #ffffff;
+            --shadow: 0 10px 20px rgba(0,0,0,0.1);
+            --glow: 0 0 15px rgba(240, 101, 149, 0.5);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Container & Layout */
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(240, 101, 149, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(240, 101, 149, 0.6); }
+            100% { box-shadow: 0 0 5px rgba(240, 101, 149, 0.2); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #6c757d;
+            margin-bottom: 30px;
+        }
+
+        .disclaimer {
+            font-size: 0.8rem;
+            color: #adb5bd;
+            margin-top: 40px;
+        }
+
+        /* Input Styles */
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+
+        .input-field:focus {
+            border-color: #f06595;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            width: 100%;
+            max-width: 300px;
+            color: white;
+        }
+
+        .btn-predict {
+            background: var(--primary-gradient);
+            box-shadow: var(--shadow);
+            animation: glow 3s infinite;
+        }
+
+        .btn-predict:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(240, 101, 149, 0.4);
+        }
+
+        .btn-share {
+            background: var(--secondary-gradient);
+        }
+
+        .btn-share:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(92, 124, 250, 0.4);
+        }
+
+        /* Result Section */
+        #result-container {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 15px;
+            background: #fff0f6;
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .result-year {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #f06595;
+            display: block;
+            margin: 10px 0;
+            animation: bounce 2s infinite;
+        }
+
+        /* Counter & Gamification */
+        .counter-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .share-message {
+            font-weight: 600;
+            color: #f06595;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            display: none;
+            animation: pulse 1s infinite;
+        }
+
+        /* Loading Spinner */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #f06595;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            display: none;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Ad Section */
+        .ad-container {
+            margin: 20px 0;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 15px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Marriage Year Predictor</h1>
+        <p class="subtitle">Just for fun 😄</p>
+
+        <!-- Adsterra Iframe Ad -->
+        <div class="ad-container">
+            <script>
+                atOptions = {
+                    'key' : 'a99f7de1ddd668abe9718e3ea179e842',
+                    'format' : 'iframe',
+                    'height' : 60,
+                    'width' : 468,
+                    'params' : {}
+                };
+            </script>
+            <script src="https://www.highperformanceformat.com/a99f7de1ddd668abe9718e3ea179e842/invoke.js"></script>
+        </div>
+
+        <div id="main-actions">
+            <div class="input-group">
+                <label for="birth-year">Enter Your Birth Year:</label>
+                <input type="text" id="birth-year" class="input-field" placeholder="e.g. 1998">
+            </div>
+
+            <button id="predict-btn" class="btn btn-predict">Predict My Marriage Year</button>
+            <div id="loader" class="loader"></div>
+            
+            <div id="result-container">
+                <p>Your Predicted Marriage Year is:</p>
+                <span id="year-display" class="result-year"></span>
+                <p>Get ready for the big day! 💍</p>
+            </div>
+        </div>
+
+        <div class="counter-box">
+            <p>Share this website to increase your marriage chances!</p>
+            <button id="share-btn" class="btn btn-share">Share This Website</button>
+            <p id="share-count-display">Shares Count: 0</p>
+            <p id="share-fun-message" class="share-message">Each share increases your chance to get married ❤️</p>
+        </div>
+
+        <p class="disclaimer">This website is for entertainment purposes only.</p>
+    </div>
+
+    <script>
+        // Constants
+        const AD_LINK = "https://www.effectivegatecpm.com/dh5pmjc10?key=d790d56a95187117764194a28c5293b7";
+        const STORAGE_KEY = "marriage_predictor_shares";
+
+        // DOM Elements
+        const birthYearInput = document.getElementById('birth-year');
+        const predictBtn = document.getElementById('predict-btn');
+        const shareBtn = document.getElementById('share-btn');
+        const loader = document.getElementById('loader');
+        const resultContainer = document.getElementById('result-container');
+        const yearDisplay = document.getElementById('year-display');
+        const shareCountDisplay = document.getElementById('share-count-display');
+        const shareFunMessage = document.getElementById('share-fun-message');
+
+        // Initialize Share Counter
+        let shareCount = parseInt(localStorage.getItem(STORAGE_KEY)) || 0;
+        updateShareDisplay();
+
+        // --- Prediction Logic ---
+        predictBtn.addEventListener('click', () => {
+            const birthYearValue = birthYearInput.value.trim();
+            
+            // Extract numbers from the input string
+            const birthYear = parseInt(birthYearValue.replace(/\D/g, ''));
+
+            if (!birthYear || birthYear < 1900 || birthYear > new Date().getFullYear()) {
+                alert("Please enter a valid birth year!");
+                return;
+            }
+
+            // 1. Redirect to Ad Link in new tab
+            window.open(AD_LINK, '_blank');
+
+            // 2. Show loading state
+            predictBtn.style.display = 'none';
+            loader.style.display = 'block';
+            resultContainer.style.display = 'none';
+
+            // 3. Wait 5 seconds before showing result
+            setTimeout(() => {
+                // Calculation: Birth Year + 27
+                const predictedYear = birthYear + 27;
+                
+                loader.style.display = 'none';
+                yearDisplay.textContent = predictedYear;
+                resultContainer.style.display = 'block';
+                
+                // Show button again if they want to try again
+                setTimeout(() => {
+                    predictBtn.textContent = "Predict Again";
+                    predictBtn.style.display = 'inline-block';
+                }, 1000);
+            }, 5000);
+        });
+
+        // --- Share Logic ---
+        shareBtn.addEventListener('click', async () => {
+            const shareData = {
+                title: 'Marriage Year Predictor',
+                text: 'Find out when you will get married! Just for fun 😄',
+                url: window.location.href
+            };
+
+            try {
+                if (navigator.share) {
+                    await navigator.share(shareData);
+                    handleSuccessfulShare();
+                } else {
+                    // Fallback: Copy to clipboard
+                    copyToClipboard(window.location.href);
+                    handleSuccessfulShare();
+                }
+            } catch (err) {
+                console.log('Share failed or cancelled', err);
+            }
+        });
+
+        function handleSuccessfulShare() {
+            shareCount++;
+            localStorage.setItem(STORAGE_KEY, shareCount);
+            updateShareDisplay();
+            
+            // Show fun message
+            shareFunMessage.style.display = 'block';
+            setTimeout(() => {
+                shareFunMessage.style.display = 'none';
+            }, 3000);
+        }
+
+        function updateShareDisplay() {
+            shareCountDisplay.textContent = `Shares Count: ${shareCount}`;
+        }
+
+        function copyToClipboard(text) {
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            alert("Link copied to clipboard! Share it with your friends.");
+        }
+    </script>
+</body>
+</html>
